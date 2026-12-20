@@ -8,24 +8,30 @@
  */
 
 :root {
-  /* Kleuren */
-  --color-primary: #1f3a5f;
+  /* Kleuren (uit de ACSS-instellingen van de vorige site) */
+  --color-primary: #4670ac;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-primary-dark: #2d486e;
+  --color-primary-light: #e3eaf4;
+  --color-accent: #4670ac;
   --color-accent-contrast: #ffffff;
+  --color-heading: #0b0b0b;
   --color-text: #1b1b1b;
   --color-text-muted: #5c5c5c;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
-  --color-success: #2e7d4f;
-  --color-error: #b3261e;
+  --color-bg-alt: #f3f3f3;
+  --color-card: #f3f3f3;
+  --color-border: #e2e2e2;
+  --color-overlay: rgb(0 0 0 / 0.45);
+  --color-success: #29a745;
+  --color-error: #dc3545;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
   /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
   --font-heading: var(--font-body);
   --font-weight-heading: 700;
+  --letter-spacing-heading: -0.01em;
   --line-height-body: 1.6;
   --line-height-heading: 1.15;
 
@@ -47,8 +53,9 @@
 
   /* Vorm */
   --radius-s: 4px;
-  --radius-m: 8px;
+  --radius-m: 6px;
   --radius-l: 16px;
+  --radius-xl: 24px;
   --radius-button: var(--radius-m);
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Photo from '../components/ui/Photo.astro';
+import Counter from '../components/ui/Counter.astro';
+import Icon from '../components/ui/Icon.astro';
+
+const counters = [
+  { to: 100, suffix: '+', label: 'Tevreden klanten' },
+  { to: 50, suffix: '+', label: 'Beregeningssystemen' },
+  { to: 5, suffix: '/5', label: 'Goede reviews' },
+];
+
+const fotos = [
+  { name: 'JV-Tuinberegening-51.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-45.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-28.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-8.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-48.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-44.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-22.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-37.jpg', alt: 'Realisatie van JV Tuinberegening' },
+];
+---
+
+<BaseLayout
+  title="Over mij"
+  description="Jeroen Voeten van JV Tuinberegening heeft jaren ervaring met sproei-installaties, van een kleine stadstuin tot een parkdomein of sportterrein."
+>
+  <PageHero
+    title="Over mij"
+    lede="Jeroen Voeten van JV Tuinberegening heeft reeds heel wat jaren ervaring in het plaatsen van sproei-installaties in tuinen. Ik zorg er steeds voor dat ik goed op de hoogte ben van wat u precies nodig heeft. Voor u als klant ben ik zelf uw vast aanspreekpunt waar u altijd terecht kan als u vragen heeft over uw installatie."
+    image="JV-Tuinberegening-33.jpg"
+  />
+
+  <section class="section">
+    <div class="container split help">
+      <div class="card help__info">
+        <div class="stack">
+          <p class="tagline">JV Tuinberegening</p>
+          <h2>Waarmee kan ik u helpen?</h2>
+          <p>Bent u op zoek naar een specialist die het wat vaker kan laten regenen boven uw gazon of in uw tuin? Neem dan vrijblijvend contact op met JV Tuinberegening. Samen met u bekijk ik wat u juist nodig heeft. Als u dat wenst, kan ik u enkele realisaties tonen om te laten zien wat er mogelijk is.</p>
+          <p>De oppervlakte van uw tuin speelt geen rol. Zowel voor een stadstuintje van enkele tientallen vierkante meters als voor een volledig parkdomein kan ik installaties op maat aanbieden. Zoekt u een sproei-installatie voor grotere velden zoals bijvoorbeeld een groenzone rond kantoren of een industrieel gebouw of voor sportterreinen? Ook dan kan u bij JV Tuinberegening terecht. Contacteer mij om samen de mogelijkheden te bespreken.</p>
+        </div>
+        <ul class="counters">
+          {counters.map((c) => (
+            <li>
+              <Counter to={c.to} suffix={c.suffix} />
+              <p class="counters__label">{c.label}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="help__image">
+        <Photo name="JV-Tuinberegening-4.jpg" alt="Sproeier die een gazon besproeit voor een bakstenen muur met een bank" class="cover" sizes="(max-width: 900px) 100vw, 50vw" widths={[480, 760, 1000, 1400]} />
+        <a class="btn btn--primary help__btn" href="/contact/">Contact <Icon name="arrow-right" size="1em" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container card gazon">
+      <div class="gazon__info stack">
+        <h2>Wil jij ook een mooi groen gazon?</h2>
+        <p>Twijfel niet langer! Geef heel wat werk uit handen met een professioneel geïnstalleerd, automatisch tuinberegeningssysteem.</p>
+        <div class="btn-row gazon__btns">
+          <a class="btn btn--primary" href="/contact/">Contact opnemen</a>
+          <a class="btn btn--outline-dark" href="/diensten/">Bekijk diensten</a>
+        </div>
+      </div>
+      <Gallery images={fotos} group="over" layout="strip" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .help { align-items: stretch; }
+  .help__info { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-l); }
+  .counters { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-s); }
+  .counters :global(.counter) { font-size: var(--text-xxl); margin-bottom: 0; }
+  .counters__label { color: var(--color-text-muted); font-size: var(--text-s); }
+  .help__image { position: relative; border-radius: var(--radius-l); overflow: hidden; min-height: 22rem; }
+  .help__btn { position: absolute; left: var(--space-s); bottom: var(--space-s); box-shadow: var(--shadow-m); }
+
+  .gazon { display: grid; gap: var(--space-l); padding: var(--space-xl) var(--space-l); }
+  .gazon__info { text-align: center; max-width: 40rem; margin-inline: auto; }
+  .gazon__btns { justify-content: center; }
+</style>

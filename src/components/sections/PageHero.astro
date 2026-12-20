@@ -1,0 +1,35 @@
+---
+/** Paginatitel over een brede foto met donkere laag (zoals op de vorige site). */
+import Photo from '../ui/Photo.astro';
+
+interface Props {
+  title: string;
+  lede: string;
+  image: string;
+}
+
+const { title, lede, image } = Astro.props;
+---
+
+<section class="page-hero">
+  <Photo name={image} alt="" class="page-hero__bg" loading="eager" sizes="100vw" widths={[640, 1000, 1400, 2000]} />
+  <div class="container page-hero__content stack">
+    <h1>{title}</h1>
+    <p>{lede}</p>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; place-items: center; text-align: center;
+    min-height: clamp(22rem, 55vh, 38rem);
+    padding-block: var(--space-xl);
+    background: var(--color-primary-dark); color: var(--color-primary-contrast);
+  }
+  .page-hero :global(.page-hero__bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-overlay); }
+  .page-hero__content { max-width: 44rem; }
+  .page-hero h1 { color: inherit; font-size: var(--text-hero); }
+  .page-hero p { font-size: var(--text-m); }
+</style>

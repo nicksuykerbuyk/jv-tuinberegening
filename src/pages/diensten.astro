@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Gallery from '../components/sections/Gallery.astro';
+
+const foto = (n: number, alt = 'Realisatie van JV Tuinberegening') => ({ name: `JV-Tuinberegening-${n}.jpg`, alt });
+
+const diensten = [
+  {
+    id: 'tuinberegening',
+    tagline: 'Automatisch of manueel',
+    title: 'Installeren van tuinberegening',
+    intro: 'Met een automatische tuinberegening geniet u van een gezonde, groene tuin zonder zorgen. Ik verzorg de volledige installatie op maat, inclusief slimme sturing voor gazon, beplanting en hagen.',
+    text: [
+      'De oppervlakte van uw tuin is niet van belang. In overleg bekijken we samen hoeveel sproeikoppen uw tuin nodig heeft en waar we die juist willen plaatsen. Dan voorzie ik vanuit een centraal waterpunt - bijvoorbeeld een bestaande buitenkraan of vanuit een geboorde put - aanvoerleidingen naar elke sproeikop. Die leidingen leg ik 40 tot 60 cm diep in de grond, waar het kan en anders zo diep mogelijk. Ook in een bestaande tuin kan ik perfect sleuven graven, leidingen leggen en vervolgens de afgestoken graszoden terugplaatsen zodat het niet zichtbaar is waar de leidingen en sproeikoppen van uw beregeningsinstallatie zitten.',
+      'De sturing van uw automatische tuinberegening plaats ik in een vorstvrije ruimte zoals een tuinhuis, berging of garage. Bij de installatie toon ik hoe u eenvoudig verschillende programma’s kan instellen op de computergestuurde sproei-installatie. Wanneer en hoe lang u de sproeiers wilt laten werken, kan u volledig op maat van uw wensen programmeren. Als u dat wilt, kan u de beregeningsinstallatie ook aansturen via een gebruiksvriendelijke app op uw smartphone of tablet. Met één druk op de knop zet u uw sproeiers aan of uit, ook vanop afstand als er een goedwerkende WiFi aanwezig is.',
+      'U kan bij JV Tuinberegening terecht voor het installeren en aansluiten van een automatische beregening voor uw gazon of aanplantingen in de tuin. Ik kan bijvoorbeeld ook druppelslangen voorzien onder uw hagen om deze stelselmatig van extra water te voorzien. Net als een automatische tuinberegening kan je druppelslangen computergestuurd en geprogrammeerd laten werken.',
+    ],
+    layout: 'strip' as const,
+    fotos: [35, 32, 50, 1, 2, 49, 34, 28].map((n) => foto(n)),
+  },
+  {
+    id: 'gazon',
+    tagline: 'Gras',
+    title: 'Aanleg van uw gazon',
+    intro: 'Geniet nog meer van uw tuin met een door Jeroen aangelegde gazon.',
+    text: [
+      'Wanneer u in uw tuin een (extra stuk) gazon wilt laten aanleggen of uw bestaande gras wilt laten vernieuwen, kan u dit perfect toevertrouwen aan Jeroen Voeten. Ik doe ook de volledige aanleg van gazons, zonder dit te combineren met een automatische beregening.',
+      'Verkiest u om een gazon te laten inzaaien of werkt u liever met grasmatten? Neem vrijblijvend contact op om de verschillende mogelijkheden te bespreken. Samen kijken we wat het beste past in uw tuin en binnen uw budget.',
+    ],
+    layout: 'mosaic' as const,
+    fotos: [25, 12, 9, 36, 2, 39].map((n) => foto(n)),
+  },
+  {
+    id: 'tuin',
+    tagline: 'Tuin',
+    title: 'Aanleg van uw tuin',
+    intro: 'Kies voor een professionele aanleg van uw nieuwe, prachtige tuin.',
+    text: [
+      'Heeft u plannen om uw tuin te laten (her)aanleggen? Het ontwerpen van tuinen doe ik zelf niet, maar u kan wel de uitvoering van een plan om uw tuin aan te leggen, opgemaakt door een tuinarchitect, aan mij toevertrouwen.',
+      'Stap voor stap voer ik het plan uit, waardoor uw tuin helemaal de vorm en het uitzicht krijgt zoals u het in gedachten heeft. Zit u onderweg met vragen, ben ik steeds uw vast aanspreekpunt waar u steeds terecht kan met vragen over uw tuin. Wilt u tijdens de uitvoering van de werken toch nog iets laten wijzigen? Spreek mij er zeker over aan! Samen bekijken we wat de mogelijkheden zijn in uw tuin.',
+    ],
+    layout: 'mosaic' as const,
+    fotos: [44, 23, 14, 13, 15, 27].map((n) => foto(n)),
+  },
+];
+
+const realisaties = [1, 2, 45, 14, 22, 37, 29, 17].map((n) => foto(n));
+---
+
+<BaseLayout
+  title="Diensten"
+  description="Installatie van automatische tuinberegening en druppelslangen, aanleg van gazons (ingezaaid of met grasmatten) en uitvoering van tuinplannen in Essen en omgeving."
+>
+  <PageHero
+    title="Diensten"
+    lede="Kunnen uw gazon of de planten in uw tuin wel wat extra water gebruiken? Dan kan u ervoor kiezen om een automatische tuinberegening te installeren. Dit systeem met automatische sproeiers kan u plaatsen bij de (her)aanleg van uw tuin, maar is ook perfect te plaatsen in een bestaande tuin."
+    image="JV-Tuinberegening-23.jpg"
+  />
+
+  {diensten.map((d, i) => (
+    <section id={d.id} class:list={['section', 'dienst', i % 2 === 1 && 'section--alt']}>
+      <div class="container stack" style="--stack-space: var(--space-l)">
+        <div class="dienst__grid">
+          <div class="stack">
+            <p class="tagline">{d.tagline}</p>
+            <h2>{d.title}</h2>
+            <p class="dienst__intro">{d.intro}</p>
+          </div>
+          <div class="stack" style="--stack-space: var(--space-s)">
+            {d.text.map((t) => <p>{t}</p>)}
+          </div>
+        </div>
+        <Gallery images={d.fotos} group={d.id} layout={d.layout} />
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="container stack" style="--stack-space: var(--space-l)">
+      <div class="stack realisaties__intro">
+        <h2>Enkele realisaties</h2>
+        <p>Bekijk wat foto's van realisaties die ik recent mocht uitvoeren bij tevreden klanten.</p>
+      </div>
+      <Gallery images={realisaties} group="realisaties" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dienst__grid { display: grid; gap: var(--space-l); }
+  @media (min-width: 900px) { .dienst__grid { grid-template-columns: 2fr 3fr; } }
+  .dienst__intro { font-size: var(--text-l); line-height: 1.4; }
+  .realisaties__intro { max-width: 40rem; }
+</style>

@@ -1,20 +1,249 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Photo from '../components/ui/Photo.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site } from '../site.config';
+
+const tel = site.contact.phone.replace(/[^+\d]/g, '');
+
+const diensten = [
+  {
+    title: 'Installeren van tuinberegening',
+    text: 'Kunnen uw gazon of de planten in uw tuin wel wat extra water gebruiken? Dan kan u ervoor kiezen om een automatische tuinberegening te installeren.',
+    href: site.services[0].href,
+  },
+  { title: 'Aanleg gazon', text: 'Volledige aanleg van gazons, ingezaaid of met grasmatten.', href: site.services[1].href },
+  { title: 'Aanleg tuin', text: 'Professionele aanleg van zowel kleine als grote tuinen.', href: site.services[2].href },
+];
+
+const faq = [
+  {
+    question: 'Is de grootte van de tuin van belang?',
+    answer: 'Voor het plaatsen van een automatische beregeningsinstallatie speelt de grootte van de tuin geen rol. Samen bekijken we hoeveel sproeikoppen uw tuin nodig heeft en waar we die juist kunnen installeren. U kan ook zonder problemen een sproei-installatie laten installeren in een bestaande tuin, zonder een complete make-over van uw hof.',
+  },
+  {
+    question: 'Moet je heel de tuin open graven?',
+    answer: 'Bij het plaatsen van een sproei-installatie graaf ik sleuven om leidingen 40 tot 60 centimeter diep in de grond te leggen. Soms lukt dat niet, bijvoorbeeld door de fundering van een terras en dan leg ik de leidingen zo diep als het kan. Ik moet zeker niet de volledige tuin open graven. En na het plaatsen van de sproeikoppen maak ik de sleuven weer dicht en werk alles mooi aan met de graszoden die ik vooraf zorgvuldig uitsteek.',
+  },
+  {
+    question: 'Hoe bedien ik mijn automatische beregening?',
+    answer: 'Ik plaats een sturing in een vorstvrije ruimte, bijvoorbeeld in de garage, de berging of een tuinhuis. Via deze sturing kan u eenvoudig en gebruiksvriendelijk uw automatische beregening manueel aansturen. U kan in de sturing verschillende programma’s kiezen naargelang wanneer u welke sproeiers voor hoelang wilt laten werken. Voor wie dat wenst (en een goedwerkende WiFi heeft) kan de sproei-installatie ook vanop afstand bediend worden via een applicatie op de smartphone.',
+  },
+  {
+    question: 'Doen jullie alleen automatische beregening?',
+    answer: 'Nee, maar dat is wel mijn specialiteit. U kan bij mij ook terecht voor de installatie van druppelslangen onder de hagen in uw tuin. Via de druppelslangen kan u de hagen van voldoende water voorzien op momenten dat het onvoldoende regent. Of u kan door mij een gazon laten aanleggen, zonder automatische beregening.',
+  },
+  {
+    question: 'Ik zoek iemand voor de aanleg van mijn tuin. Doe je dat ook?',
+    answer: 'Ja, ook voor de (her)aanleg van uw tuin kan u een beroep doen op mij. Wilt u een bestaande tuin heraanleggen of beginnen we van nul? Alles kan! Graag bespreek ik met u een samenwerking rond het aanleggen van uw tuin.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout
+  description="Automatische tuinberegening voor uw gazon en beplanting, ook in een bestaande tuin. JV Tuinberegening uit Essen legt ook gazons en tuinen aan."
+  schema={faqSchema}
+  noindex
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__info">
+        <div class="stack">
+          <p class="tagline">JV Tuinberegening</p>
+          <h1>Automatische tuinberegening voor uw gazon</h1>
+          <p>Regent het niet genoeg in uw tuin? Schakel dan een automatische tuinberegening in van JV. Ik installeer een sproei-installatie die uw gazon of beplanting in optimale conditie houdt. Een computergestuurde tuinberegening kan ik ook in een bestaande tuin installeren. Het systeem werkt heel gebruiksvriendelijk en kan u indien gewenst ook heel eenvoudig aansturen vanop afstand via een applicatie op uw smartphone.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Neem contact op</a>
+          <a class="btn btn--outline-dark" href="/over/">Over mij</a>
+        </div>
+      </div>
+      <div class="hero__image">
+        <Photo name="JV-Tuinberegening-26.jpg" alt="Sproeier die een tuin met siergrassen en een boom besproeit" class="cover" loading="eager" sizes="(max-width: 900px) 100vw, 50vw" widths={[480, 760, 1000, 1400]} />
+      </div>
+      <ul class="hero__cards">
+        <li>
+          <a class="link-card" href={site.services[0].href}>
+            <span class="stack" style="--stack-space: var(--space-xs)">
+              <strong class="link-card__title">Tuinberegening</strong>
+              <span>Meer over automatische tuinberegening</span>
+            </span>
+            <span class="link-card__icon"><Icon name="arrow-up-right" /></span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href={`tel:${tel}`}>
+            <span class="stack" style="--stack-space: var(--space-xs)">
+              <strong class="link-card__title">Vrijblijvende offerte</strong>
+              <span>Bel mij op {site.contact.phone} voor een vrijblijvende offerte</span>
+            </span>
+            <span class="link-card__icon"><Icon name="phone" /></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <ContactBlock />
+  <!-- Diensten -->
+  <section class="section">
+    <div class="container stack" style="--stack-space: var(--space-l)">
+      <div class="intro">
+        <div class="stack" style="--stack-space: var(--space-xs)">
+          <p class="eyebrow">Diensten</p>
+          <h2>Waarvoor kan u bij mij terecht?</h2>
+        </div>
+        <p>U kan bij mij terecht voor automatische én manuele tuinberegening. Ook het aanleggen van uw tuin en gazon behoort tot de mogelijkheden.</p>
+      </div>
+      <ul class="services">
+        {diensten.map((d) => (
+          <li>
+            <a class="service" href={d.href}>
+              <span class="stack" style="--stack-space: var(--space-s)">
+                <h3>{d.title}</h3>
+                <span>{d.text}</span>
+              </span>
+              <span class="service__icon"><Icon name="arrow-up-right" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Over -->
+  <section class="section about">
+    <div class="container about__grid">
+      <div class="about__image">
+        <Photo name="JV-Tuinberegening-30.jpg" alt="Gazon dat besproeid wordt door een automatische tuinberegening" class="cover" sizes="(max-width: 900px) 100vw, 60vw" widths={[480, 760, 1000, 1400]} />
+      </div>
+      <div class="about__card stack">
+        <h2>Over JV Tuinberegening</h2>
+        <p>JV Tuinberegening heeft reeds heel wat jaren ervaring in het plaatsen van sproei-installaties in tuinen. Ik zorg er steeds voor dat ik goed op de hoogte ben van wat u nodig heeft. Voor u als klant ben ik uw vast aanspreekpunt waar u altijd terecht kan als u vragen heeft over installatie.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Contact opnemen</a>
+          <a class="btn btn--outline-dark" href="/diensten/">Mijn diensten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt">
+    <div class="container faq__grid">
+      <div class="stack" style="--stack-space: var(--space-l)">
+        <div class="stack">
+          <h2>FAQ</h2>
+          <p>Heb je een vraag? Vind je antwoord tussen de veelgestelde vragen, of stuur een berichtje.</p>
+          <p><a class="btn btn--primary" href="/contact/">Contact opnemen</a></p>
+        </div>
+        <div class="faq">
+          {faq.map((f, i) => (
+            <details class="faq__item" name="faq" open={i === 0}>
+              <summary><h3>{f.question}</h3><span class="faq__toggle" aria-hidden="true"></span></summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div class="faq__image">
+        <Photo name="JV-Tuinberegening-21.jpg" alt="Sproeikop van een automatische beregening in een groen gazon" class="cover" sizes="(max-width: 900px) 100vw, 45vw" widths={[480, 760, 1000]} />
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { padding-top: var(--space-m); padding-bottom: var(--space-section); }
+  .hero__grid { display: grid; position: relative; }
+  .hero__info {
+    display: flex; flex-direction: column; justify-content: center; gap: var(--space-l);
+    background: var(--color-card); border-radius: var(--radius-l) var(--radius-l) 0 0;
+    padding: var(--space-xl) var(--space-l);
+  }
+  .hero h1 { font-size: var(--text-hero); }
+  .hero__image { border-radius: 0 0 var(--radius-l) var(--radius-l); overflow: hidden; min-height: 20rem; }
+  .hero__cards { list-style: none; padding: var(--space-s) 0 0; display: grid; gap: var(--space-s); }
+
+  @media (min-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr 1fr; }
+    .hero__info { border-radius: var(--radius-l) 0 0 var(--radius-l); padding-bottom: calc(var(--space-xl) + 7rem); }
+    .hero__image { border-radius: 0 var(--radius-l) var(--radius-l) 0; min-height: 36rem; }
+    /* Kaartjes onderaan over het grijze vlak en de foto heen, zoals op de vorige site */
+    .hero__cards {
+      position: absolute; left: 0; bottom: 0; width: 75%;
+      grid-template-columns: 1fr 1fr;
+      padding: var(--space-s) var(--space-s) 0 0;
+      background: var(--color-bg); border-radius: 0 var(--radius-l) 0 0;
+    }
+  }
+
+  .link-card {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-s); height: 100%;
+    padding: var(--space-m); border-radius: var(--radius-m); background: var(--color-card);
+    color: var(--color-text); text-decoration: none; transition: background-color 0.2s;
+  }
+  .link-card:hover { background: var(--color-primary-light); color: var(--color-text); }
+  .link-card__title { font-size: var(--text-l); color: var(--color-heading); }
+  .link-card__icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-bg); color: var(--color-primary); }
+
+  /* Diensten */
+  .intro { display: grid; gap: var(--space-m); align-items: end; }
+  @media (min-width: 900px) { .intro { grid-template-columns: 1fr 1fr; } }
+  .eyebrow { color: var(--color-heading); }
+  .services { list-style: none; padding: 0; display: grid; gap: var(--space-s); }
+  @media (min-width: 760px) { .services { grid-template-columns: 2fr 1fr 1fr; } }
+  .service {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-l); height: 100%;
+    min-height: 14rem; padding: var(--space-m); border-radius: var(--radius-l);
+    background: var(--color-card); color: var(--color-text); text-decoration: none; transition: background-color 0.2s, color 0.2s;
+  }
+  .service h3 { font-size: var(--text-l); }
+  .service__icon {
+    align-self: flex-end; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--color-primary); color: var(--color-primary-contrast);
+  }
+  .service:hover { background: var(--color-primary); color: var(--color-primary-contrast); }
+  .service:hover h3 { color: inherit; }
+  .service:hover .service__icon { background: var(--color-bg); color: var(--color-primary); }
+
+  /* Over */
+  .about { padding-top: 0; }
+  .about__grid { display: grid; }
+  .about__image { border-radius: var(--radius-l) var(--radius-l) 0 0; overflow: hidden; min-height: 18rem; }
+  .about__card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0 0 var(--radius-l) var(--radius-l); padding: var(--space-l); }
+  @media (min-width: 900px) {
+    .about__grid { grid-template-columns: 7fr 5fr; align-items: center; }
+    .about__image { grid-column: 1 / span 2; grid-row: 1; border-radius: var(--radius-l); min-height: 32rem; width: 75%; }
+    .about__card { grid-column: 2; grid-row: 1; border-radius: var(--radius-l); box-shadow: var(--shadow-m); }
+  }
+
+  /* FAQ */
+  .faq__grid { display: grid; gap: var(--space-l); }
+  @media (min-width: 900px) { .faq__grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .faq__image { border-radius: var(--radius-l); overflow: hidden; height: 100%; min-height: 20rem; }
+  @media (min-width: 900px) { .faq__image { position: sticky; top: calc(var(--header-height) + var(--space-m)); height: auto; aspect-ratio: 4 / 5; } }
+  .faq { display: grid; gap: var(--space-s); }
+  .faq__item { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-m); }
+  .faq__item summary {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-s);
+    padding: var(--space-m); cursor: pointer; list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item h3 { font-size: var(--text-m); }
+  .faq__item p { padding: 0 var(--space-m) var(--space-m); }
+  .faq__toggle { flex: none; position: relative; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-s); background: var(--color-bg-alt); }
+  .faq__toggle::before, .faq__toggle::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 0.75rem; height: 2px; background: currentColor;
+    transform: translate(-50%, -50%); transition: transform 0.2s;
+  }
+  .faq__toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .faq__item[open] .faq__toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+</style>

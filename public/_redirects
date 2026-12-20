@@ -3,3 +3,11 @@
 # Voorbeelden:
 # /diensten/schilderwerken-binnen/ /schilderwerken/ 301
 # /contact-2/ /#contact 301
+
+# Oude WordPress-URL's van jv-tuinberegening.be
+/home/ / 301
+/cookiebeleid-eu/ /privacy/ 301
+/privacyverklaring-eu/ /privacy/ 301
+/imprint/ /contact/ 301
+/wp-content/uploads/Cookiebeleid-Cookie-Policy-1.pdf /privacy/ 301
+/wp-content/uploads/Privacybeleid-Privacy-Policy-1.pdf /privacy/ 301

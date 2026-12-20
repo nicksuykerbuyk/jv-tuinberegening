@@ -1,59 +1,118 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
+import { photo } from '../lib/photos';
+import Photo from './ui/Photo.astro';
 
-const { contact, socials } = site;
+interface Props {
+  /** De offerteband boven de footer (op de contactpagina niet nodig) */
+  showCta?: boolean;
+}
+
+const { showCta = true } = Astro.props;
+const { contact } = site;
 const year = new Date().getFullYear();
-const socialLinks = Object.entries(socials).filter(([, url]) => url);
-const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
+const logo = photo('logo-1.png');
+const tel = contact.phone.replace(/[^+\d]/g, '');
 ---
 
+{showCta && (
+  <section class="footer-cta" aria-labelledby="footer-cta-title">
+    <div class="container">
+      <div class="footer-cta__box">
+        <Photo name="JV-Tuinberegening-36.jpg" alt="" class="footer-cta__bg cover" sizes="(max-width: 1200px) 100vw, 1200px" widths={[640, 1000, 1400, 2000]} />
+        <div class="footer-cta__content stack">
+          <h2 id="footer-cta-title">Neem contact op voor een vrijblijvende offerte</h2>
+          <p>Heeft u een vraag of wilt u graag een richtprijs ontvangen? Stuur een berichtje via het formulier en ik help u snel verder.</p>
+          <p><a class="btn btn--light" href="/contact/">Vrijblijvende offerte aanvragen</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
 <footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      <p class="site-footer__name">{site.name}</p>
-      {contact.address.street && (
-        <p>
-          {contact.address.street}<br />
-          {contact.address.postalCode} {contact.address.city}
-        </p>
-      )}
-      {contact.vat && <p>Btw: {contact.vat}</p>}
-    </div>
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__card site-footer__card--intro stack" style="--stack-space: var(--space-s)">
+        <a href="/" class="site-footer__logo" aria-label={`${site.name} – naar de homepage`}>
+          {logo ? <Image src={logo} alt="" widths={[220, 440]} sizes="220px" /> : <span>{site.name}</span>}
+        </a>
+        <p>{site.tagline}</p>
+      </div>
 
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      {contact.phone && <p><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></p>}
-      {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
-      {socialLinks.length > 0 && (
-        <ul class="site-footer__socials">
-          {socialLinks.map(([name, url]) => (
-            <li><a href={url} target="_blank" rel="noopener">{labels[name] ?? name}</a></li>
-          ))}
+      <nav class="site-footer__card" aria-labelledby="footer-menu">
+        <h2 id="footer-menu" class="site-footer__title">{site.name}</h2>
+        <ul>
+          {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
-      )}
-    </div>
-  </div>
+      </nav>
 
-  <div class="container site-footer__bottom">
-    <p>© {year} {site.name}</p>
-    <ul>
-      <li><a href="/privacy">Privacyverklaring</a></li>
-      {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
-      <li>Website door <a href="https://billiebranding.be" target="_blank" rel="noopener">Billie Branding</a></li>
-    </ul>
+      <nav class="site-footer__card" aria-labelledby="footer-diensten">
+        <h2 id="footer-diensten" class="site-footer__title">Diensten</h2>
+        <ul>
+          {site.services.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="site-footer__card">
+        <h2 class="site-footer__title">Contact</h2>
+        <ul>
+          {contact.phone && <li><a href={`tel:${tel}`}>{contact.phone}</a></li>}
+          {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+          {contact.address.street && <li>{contact.address.street}, {contact.address.postalCode} {contact.address.city}</li>}
+          {contact.vat && <li>Btw {contact.vat}</li>}
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} {site.name}</p>
+      <ul>
+        <li><a href="/privacy/">Privacyverklaring</a></li>
+        {needsConsent && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
+        <li><a href="https://billiebranding.be" target="_blank" rel="noopener">Website door Billie Branding</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--color-primary); color: var(--color-primary-contrast); padding-top: var(--space-xl); font-size: var(--text-s); }
-  .site-footer a, .site-footer button { color: inherit; }
-  .site-footer__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .site-footer__name { font-weight: 700; font-size: var(--text-m); }
-  .site-footer__socials { display: flex; gap: var(--space-s); list-style: none; padding: 0; }
-  .site-footer__bottom {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s);
-    margin-top: var(--space-xl); padding-block: var(--space-m);
-    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  /* Offerteband */
+  .footer-cta { padding-bottom: var(--space-section); }
+  .footer-cta__box {
+    position: relative; overflow: hidden; border-radius: var(--radius-l);
+    background: var(--color-primary-dark); color: var(--color-primary-contrast);
+    padding: var(--space-xl) var(--space-l); text-align: center;
   }
-  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-footer__bottom button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+  .footer-cta__box :global(.footer-cta__bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .footer-cta__box::after { content: ''; position: absolute; inset: 0; background: var(--color-overlay); }
+  .footer-cta__content { position: relative; z-index: 1; max-width: 46rem; margin-inline: auto; }
+  .footer-cta__content h2 { color: inherit; font-size: var(--text-xxl); }
+  .footer-cta__content > p:last-child { margin-top: var(--space-l); }
+
+  /* Footer */
+  .site-footer { padding-bottom: var(--space-m); font-size: var(--text-s); }
+  .site-footer__grid {
+    display: grid; gap: var(--space-s);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    padding: var(--space-s); border: 1px solid var(--color-border); border-radius: var(--radius-l) var(--radius-l) 0 0;
+    background: var(--color-bg-alt);
+  }
+  .site-footer__card { background: var(--color-bg); border-radius: var(--radius-m); padding: var(--space-m); }
+  .site-footer__logo img { width: 220px; height: auto; }
+  .site-footer__logo span { font-weight: 700; color: var(--color-heading); }
+  .site-footer__title { font-size: var(--text-s); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--space-s); }
+  .site-footer ul { list-style: none; padding: 0; display: grid; gap: 0.35em; }
+  .site-footer a { color: var(--color-text); text-decoration: none; }
+  .site-footer a:hover { color: var(--color-primary); text-decoration: underline; }
+  .site-footer__bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-s);
+    padding: var(--space-m); border: 1px solid var(--color-border); border-top: 0; border-radius: 0 0 var(--radius-l) var(--radius-l);
+    background: var(--color-bg-alt);
+  }
+  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-m); }
+  .site-footer__bottom button { background: none; border: 0; padding: 0; cursor: pointer; font-size: inherit; color: var(--color-text); }
+  .site-footer__bottom button:hover { color: var(--color-primary); text-decoration: underline; }
 </style>

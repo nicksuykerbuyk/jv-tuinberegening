@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Embed from '../components/Embed.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site } from '../site.config';
+
+const { contact } = site;
+const tel = contact.phone.replace(/[^+\d]/g, '');
+const adres = `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(adres + ', België')}&output=embed`;
+---
+
+<BaseLayout
+  title="Contact"
+  description="Vraag een vrijblijvende offerte aan voor tuinberegening, een nieuw gazon of de aanleg van uw tuin. Bel, mail of stuur een berichtje naar JV Tuinberegening."
+  showCta={false}
+>
+  <PageHero
+    title="Neem contact op"
+    lede="Neem contact op met mij als je meer informatie wilt over het aanleggen van tuinberegening in jouw tuin. Een offerte is steeds vrijblijvend, daarvoor kom ik graag even langs."
+    image="JV-Tuinberegening-25.jpg"
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <ul class="contact__cards">
+        <li class="card stack" style="--stack-space: var(--space-s)">
+          <h2 class="contact__title"><Icon name="phone" /> Telefoonnummer</h2>
+          <p>Ik probeer steeds bereikbaar te zijn.</p>
+          <p><a class="contact__link" href={`tel:${tel}`}>{contact.phone}</a></p>
+        </li>
+        <li class="card stack" style="--stack-space: var(--space-s)">
+          <h2 class="contact__title"><Icon name="mail" /> E-mail</h2>
+          <p>Stuur een mailtje als je dat makkelijker vindt.</p>
+          <p><a class="contact__link" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        </li>
+        <li class="card stack contact__address" style="--stack-space: var(--space-s)">
+          <h2 class="contact__title"><Icon name="pin" /> Adres</h2>
+          <p>{contact.address.street}<br />{contact.address.postalCode} {contact.address.city}<br />België</p>
+          <Embed type="maps" src={mapSrc} title={`Kaart: ${adres}`} />
+        </li>
+      </ul>
+
+      <div class="card stack contact__form">
+        <h2>Contactformulier</h2>
+        <p>Stuur een berichtje via het contactformulier. Laat je gegevens achter en ik neem zo snel mogelijk contact met je op.</p>
+        <ContactForm subject="Contactformulier website JV Tuinberegening" showPhone={false} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: var(--space-m); align-items: start; }
+  @media (min-width: 960px) { .contact { grid-template-columns: 1fr 1fr; } }
+  .contact__cards { list-style: none; padding: 0; display: grid; gap: var(--space-m); }
+  @media (min-width: 600px) { .contact__cards { grid-template-columns: 1fr 1fr; } .contact__address { grid-column: 1 / -1; } }
+  .contact__cards .card { padding: var(--space-m); }
+  .contact__title { display: flex; align-items: center; gap: 0.5em; font-size: var(--text-l); }
+  .contact__title :global(.icon) { color: var(--color-primary); }
+  .contact__link { font-weight: 600; color: var(--color-heading); text-decoration: none; overflow-wrap: anywhere; }
+  .contact__link:hover { color: var(--color-primary); text-decoration: underline; }
+  .contact__form { padding: var(--space-l); }
+</style>
