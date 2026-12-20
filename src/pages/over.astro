@@ -82,7 +82,12 @@ const fotos = [
   .counters :global(.counter) { font-size: var(--text-xxl); margin-bottom: 0; }
   .counters__label { color: var(--color-text-muted); font-size: var(--text-s); hyphens: auto; }
   .help__image { position: relative; border-radius: var(--radius-l); overflow: hidden; min-height: 22rem; }
-  .help__btn { position: absolute; left: var(--space-s); bottom: var(--space-s); box-shadow: var(--shadow-m); }
+  /* Knop in de foto: hoeken concentrisch met die van de foto (straal foto − afstand tot de rand) */
+  .help__image { --inset: var(--space-xs); }
+  .help__btn {
+    position: absolute; left: var(--inset); bottom: var(--inset); box-shadow: var(--shadow-m);
+    border-radius: max(var(--radius-s), calc(var(--radius-l) - var(--inset)));
+  }
 
   .gazon { display: grid; gap: var(--space-l); padding: var(--space-xl) var(--space-l); }
   .gazon__info { text-align: center; max-width: 40rem; margin-inline: auto; }

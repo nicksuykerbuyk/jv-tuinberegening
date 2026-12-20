@@ -63,4 +63,6 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(adres + ', Be
   .contact__link { font-weight: 600; color: var(--color-heading); text-decoration: none; overflow-wrap: anywhere; font-size: var(--text-s); }
   .contact__link:hover { color: var(--color-primary); text-decoration: underline; }
   .contact__form { padding: var(--space-l); }
+  /* Kaart in het adreskaartje: hoeken concentrisch met het kaartje */
+  .contact__address :global(.embed) { border-radius: max(var(--radius-s), calc(var(--radius-l) - var(--space-m))); }
 </style>

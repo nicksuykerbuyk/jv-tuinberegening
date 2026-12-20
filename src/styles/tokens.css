@@ -23,6 +23,8 @@
   --color-card: #f3f3f3;
   --color-border: #e2e2e2;
   --color-overlay: rgb(0 0 0 / 0.45);
+  /* Donker verloop bovenaan een foto, zodat witte tekst leesbaar blijft */
+  --gradient-photo: linear-gradient(to bottom, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.15) 65%, rgb(0 0 0 / 0));
   --color-success: #29a745;
   --color-error: #dc3545;
 
