@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/ui/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
 import { site } from '../site.config';
+import { altFor } from '../lib/photos';
 
 const tel = site.contact.phone.replace(/[^+\d]/g, '');
 
@@ -66,12 +67,12 @@ const faqSchema = {
         </div>
       </div>
       <div class="hero__image">
-        <Photo name="JV-Tuinberegening-26.jpg" alt="Sproeier die een tuin met siergrassen en een boom besproeit" class="cover" loading="eager" sizes="(max-width: 900px) 100vw, 50vw" widths={[480, 760, 1000, 1400]} />
+        <Photo name="JV-Tuinberegening-26.jpg" alt={altFor('JV-Tuinberegening-26.jpg')} class="cover" loading="eager" sizes="(max-width: 900px) 100vw, 50vw" widths={[480, 760, 1000, 1400]} />
       </div>
       <ul class="hero__cards">
         <li>
           <a class="link-card" href={site.services[0].href}>
-            <span class="stack" style="--stack-space: var(--space-xs)">
+            <span>
               <strong class="link-card__title">Tuinberegening</strong>
               <span>Meer over automatische tuinberegening</span>
             </span>
@@ -80,7 +81,7 @@ const faqSchema = {
         </li>
         <li>
           <a class="link-card" href={`tel:${tel}`}>
-            <span class="stack" style="--stack-space: var(--space-xs)">
+            <span>
               <strong class="link-card__title">Vrijblijvende offerte</strong>
               <span>Bel mij op {site.contact.phone} voor een vrijblijvende offerte</span>
             </span>
@@ -105,7 +106,7 @@ const faqSchema = {
         {diensten.map((d) => (
           <li>
             <a class="service" href={d.href}>
-              <span class="stack" style="--stack-space: var(--space-s)">
+              <span class="service__text">
                 <h3>{d.title}</h3>
                 <span>{d.text}</span>
               </span>
@@ -121,7 +122,7 @@ const faqSchema = {
   <section class="section about">
     <div class="container about__grid">
       <div class="about__image">
-        <Photo name="JV-Tuinberegening-30.jpg" alt="Gazon dat besproeid wordt door een automatische tuinberegening" class="cover" sizes="(max-width: 900px) 100vw, 60vw" widths={[480, 760, 1000, 1400]} />
+        <Photo name="JV-Tuinberegening-30.jpg" alt={altFor('JV-Tuinberegening-30.jpg')} class="cover" sizes="(max-width: 900px) 100vw, 60vw" widths={[480, 760, 1000, 1400]} />
       </div>
       <div class="about__card stack">
         <h2>Over JV Tuinberegening</h2>
@@ -153,7 +154,7 @@ const faqSchema = {
         </div>
       </div>
       <div class="faq__image">
-        <Photo name="JV-Tuinberegening-21.jpg" alt="Sproeikop van een automatische beregening in een groen gazon" class="cover" sizes="(max-width: 900px) 100vw, 45vw" widths={[480, 760, 1000]} />
+        <Photo name="JV-Tuinberegening-21.jpg" alt={altFor('JV-Tuinberegening-21.jpg')} class="cover" sizes="(max-width: 900px) 100vw, 45vw" widths={[480, 760, 1000]} />
       </div>
     </div>
   </section>
@@ -168,7 +169,7 @@ const faqSchema = {
     background: var(--color-card); border-radius: var(--radius-l) var(--radius-l) 0 0;
     padding: var(--space-xl) var(--space-l);
   }
-  .hero h1 { font-size: var(--text-hero); }
+  .hero h1 { font-size: var(--text-xxl); }
   .hero__image { border-radius: 0 0 var(--radius-l) var(--radius-l); overflow: hidden; min-height: 20rem; }
   .hero__cards { list-style: none; padding: var(--space-s) 0 0; display: grid; gap: var(--space-s); }
 
@@ -190,6 +191,7 @@ const faqSchema = {
     padding: var(--space-m); border-radius: var(--radius-m); background: var(--color-card);
     color: var(--color-text); text-decoration: none; transition: background-color 0.2s;
   }
+  .link-card > span:first-child { display: grid; gap: var(--space-xs); }
   .link-card:hover { background: var(--color-primary-light); color: var(--color-text); }
   .link-card__title { font-size: var(--text-l); color: var(--color-heading); }
   .link-card__icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-bg); color: var(--color-primary); }
@@ -199,12 +201,13 @@ const faqSchema = {
   @media (min-width: 900px) { .intro { grid-template-columns: 1fr 1fr; } }
   .eyebrow { color: var(--color-heading); }
   .services { list-style: none; padding: 0; display: grid; gap: var(--space-s); }
-  @media (min-width: 760px) { .services { grid-template-columns: 2fr 1fr 1fr; } }
+  @media (min-width: 760px) { .services { grid-template-columns: 2fr 1fr 1fr; } .service { min-height: 14rem; } }
   .service {
     position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-l); height: 100%;
-    min-height: 14rem; padding: var(--space-m); border-radius: var(--radius-l);
+    padding: var(--space-m); border-radius: var(--radius-l);
     background: var(--color-card); color: var(--color-text); text-decoration: none; transition: background-color 0.2s, color 0.2s;
   }
+  .service__text { display: grid; gap: var(--space-s); }
   .service h3 { font-size: var(--text-l); }
   .service__icon {
     align-self: flex-end; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;

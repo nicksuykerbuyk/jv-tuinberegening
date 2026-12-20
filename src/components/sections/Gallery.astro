@@ -4,10 +4,10 @@
  * layout: 'grid' (4 kolommen), 'mosaic' (6 foto's in een raster met één grote) of 'strip' (4 naast elkaar, 2 rijen).
  */
 import { Picture, getImage } from 'astro:assets';
-import { photo } from '../../lib/photos';
+import { photo, altFor } from '../../lib/photos';
 
 interface Props {
-  images: { name: string; alt: string }[];
+  images: { name: string; alt?: string }[];
   group: string;
   layout?: 'grid' | 'mosaic' | 'strip';
 }
@@ -16,7 +16,7 @@ const { images, group, layout = 'grid' } = Astro.props;
 const items = await Promise.all(
   images.map(async (i) => {
     const src = photo(i.name);
-    return { ...i, src, large: src ? await getImage({ src, width: 1600, format: 'webp' }) : undefined };
+    return { ...i, alt: i.alt ?? altFor(i.name), src, large: src ? await getImage({ src, width: 1600, format: 'webp' }) : undefined };
   }),
 );
 ---

@@ -5,6 +5,7 @@ import Gallery from '../components/sections/Gallery.astro';
 import Photo from '../components/ui/Photo.astro';
 import Counter from '../components/ui/Counter.astro';
 import Icon from '../components/ui/Icon.astro';
+import { altFor } from '../lib/photos';
 
 const counters = [
   { to: 100, suffix: '+', label: 'Tevreden klanten' },
@@ -13,14 +14,14 @@ const counters = [
 ];
 
 const fotos = [
-  { name: 'JV-Tuinberegening-51.jpg', alt: 'Realisatie van JV Tuinberegening' },
-  { name: 'JV-Tuinberegening-45.jpg', alt: 'Realisatie van JV Tuinberegening' },
-  { name: 'JV-Tuinberegening-28.jpg', alt: 'Realisatie van JV Tuinberegening' },
-  { name: 'JV-Tuinberegening-8.jpg', alt: 'Realisatie van JV Tuinberegening' },
-  { name: 'JV-Tuinberegening-48.jpg', alt: 'Realisatie van JV Tuinberegening' },
-  { name: 'JV-Tuinberegening-44.jpg', alt: 'Realisatie van JV Tuinberegening' },
-  { name: 'JV-Tuinberegening-22.jpg', alt: 'Realisatie van JV Tuinberegening' },
-  { name: 'JV-Tuinberegening-37.jpg', alt: 'Realisatie van JV Tuinberegening' },
+  { name: 'JV-Tuinberegening-51.jpg' },
+  { name: 'JV-Tuinberegening-45.jpg' },
+  { name: 'JV-Tuinberegening-28.jpg' },
+  { name: 'JV-Tuinberegening-8.jpg' },
+  { name: 'JV-Tuinberegening-48.jpg' },
+  { name: 'JV-Tuinberegening-44.jpg' },
+  { name: 'JV-Tuinberegening-22.jpg' },
+  { name: 'JV-Tuinberegening-37.jpg' },
 ];
 ---
 
@@ -53,7 +54,7 @@ const fotos = [
         </ul>
       </div>
       <div class="help__image">
-        <Photo name="JV-Tuinberegening-4.jpg" alt="Sproeier die een gazon besproeit voor een bakstenen muur met een bank" class="cover" sizes="(max-width: 900px) 100vw, 50vw" widths={[480, 760, 1000, 1400]} />
+        <Photo name="JV-Tuinberegening-4.jpg" alt={altFor('JV-Tuinberegening-4.jpg')} class="cover" sizes="(max-width: 900px) 100vw, 50vw" widths={[480, 760, 1000, 1400]} />
         <a class="btn btn--primary help__btn" href="/contact/">Contact <Icon name="arrow-right" size="1em" /></a>
       </div>
     </div>
@@ -79,7 +80,7 @@ const fotos = [
   .help__info { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-l); }
   .counters { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-s); }
   .counters :global(.counter) { font-size: var(--text-xxl); margin-bottom: 0; }
-  .counters__label { color: var(--color-text-muted); font-size: var(--text-s); }
+  .counters__label { color: var(--color-text-muted); font-size: var(--text-s); hyphens: auto; }
   .help__image { position: relative; border-radius: var(--radius-l); overflow: hidden; min-height: 22rem; }
   .help__btn { position: absolute; left: var(--space-s); bottom: var(--space-s); box-shadow: var(--shadow-m); }
 
